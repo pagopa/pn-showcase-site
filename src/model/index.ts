@@ -15,7 +15,10 @@ export interface OpeningDays {
   sunday: string;
 }
 
+export type PickupPointSource = "radd" | "post-office";
+
 export interface RaddOperator extends OpeningDays, Coordinates {
+  source: PickupPointSource;
   locationId: string;
   external_codes: string;
   denomination: string;

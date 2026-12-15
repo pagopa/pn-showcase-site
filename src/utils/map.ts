@@ -1,6 +1,6 @@
 import { LngLatBounds } from "maplibre-gl";
 import { MapRef } from "react-map-gl/maplibre";
-import { Coordinates, Point, RaddOperator } from "src/model";
+import { Coordinates, PickupPointSource, Point, RaddOperator } from "src/model";
 
 /**
  * Sort an array of points by their distance from a reference point using the Haversine formula.
@@ -163,7 +163,11 @@ export const fitMapToPoints = (
  * @param {Point} point - The point object from the CSV
  * @returns {RaddOperator} The mapped RaddOperator object
  */
-export const mapPoint = (point: Point): RaddOperator => ({
+export const mapPoint = (
+  point: Point,
+  source: PickupPointSource,
+): RaddOperator => ({
+  source,
   locationId: point.locationId,
   external_codes: point.codici_esterni,
   denomination: point.descrizione,

@@ -79,29 +79,53 @@ const PickupPointsPage: NextPage = () => {
     }
   };
 
-  const getData = () => {
-    const csvFilePath = "/static/documents/radd-stores-registry.csv";
-    Papa.parse(csvFilePath, {
-      download: true,
-      header: true,
-      complete: async (result) => {
-        if (result.data && result.data.length > 0) {
-          const data = result.data as Array<Point>;
-          const pickupPoints = data.map((point) => mapPoint(point));
+  const getData = async () => {
+    const csvFiles = [
+      "/static/documents/radd-stores-registry.csv",
+      "/static/documents/uffici-postali-stores-registry.csv",
+    ];
 
-          setPoints(pickupPoints);
-          setFetchError(false);
-        }
-      },
-      error: (error) => {
-        console.error("Error parsing CSV:", error);
-        setFetchError(true);
-      },
-    });
+    try {
+      const results = await Promise.all(
+        csvFiles.map(
+          (file) =>
+            new Promise<Array<Point>>((resolve, reject) => {
+              Papa.parse<Point>(file, {
+                download: true,
+                header: true,
+                skipEmptyLines: true,
+                complete: (result) => {
+                  if (result.errors.length > 0) {
+                    reject(result.errors);
+                    return;
+                  }
+
+                  resolve(result.data);
+                },
+                error: reject,
+              });
+            }),
+        ),
+      );
+
+      const allPoints = [
+        ...results[0].map((point) => mapPoint(point, "radd")),
+        ...results[1].map((point) => mapPoint(point, "post-office")),
+      ];
+
+      setPoints(allPoints);
+      console.log("Punti RADD:", results[0].length);
+      console.log("Uffici postali:", results[1].length);
+      console.log("Totale punti:", allPoints.length);
+      setFetchError(false);
+    } catch (error) {
+      console.error("Error parsing CSV:", error);
+      setFetchError(true);
+    }
   };
 
   useEffect(() => {
-    getData();
+    void getData();
   }, []);
 
   return (
@@ -214,7 +238,9 @@ const PickupPointsPage: NextPage = () => {
         </Grid>
       ) : (
         <ErrorBox
-          handleRetry={getData}
+          handleRetry={() => {
+            void getData();
+          }}
           retryLabel={t("retry-cta")}
           sx={{
             mt: 4,

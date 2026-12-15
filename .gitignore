@@ -42,3 +42,4 @@ yarn-error.log*
 
 # Generated MapLibre worker assets
 /public/maplibre/
+next-env.d.ts

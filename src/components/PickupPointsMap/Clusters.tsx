@@ -19,7 +19,10 @@ const Clusters: React.FC<RegionClusterProps> = ({ points, selectedPoint }) => {
       type: "Feature",
       properties: {
         point,
-        isSelected: selectedPoint?.locationId === point.locationId,
+        source: point.source,
+        isSelected:
+          selectedPoint?.locationId === point.locationId &&
+          selectedPoint?.source === point.source,
       },
       geometry: {
         type: "Point",

@@ -34,8 +34,18 @@ export const unclusteredPointLayer: LayerProps = {
     "icon-image": [
       "case",
       ["get", "isSelected"],
-      "selected-marker",
-      "base-marker",
+      [
+        "case",
+        ["==", ["get", "source"], "post-office"],
+        "post-office-selected-marker",
+        "selected-marker",
+      ],
+      [
+        "case",
+        ["==", ["get", "source"], "post-office"],
+        "post-office-marker",
+        "base-marker",
+      ],
     ],
     "icon-size": ["interpolate", ["linear"], ["zoom"], 10, 0.8, 15, 1],
     "icon-allow-overlap": true,
