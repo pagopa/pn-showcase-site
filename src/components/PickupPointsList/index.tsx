@@ -132,6 +132,12 @@ function PickupPointsList({
               onClick={() => onSelectPoint(point)}
               alignItems="flex-start"
               sx={(theme) => ({
+                // The DOM order (name, address, distance, button) is the
+                // reading order for screen readers; the grid only places the
+                // distance at the top right.
+                display: "grid",
+                gridTemplateColumns: "minmax(0, 1fr) auto",
+                gridTemplateAreas: `"text distance" "action ."`,
                 border: isSelected ? "2px solid" : "1px solid",
                 borderColor: isSelected ? theme.colors.blue[500] : "divider",
                 borderRadius: "8px",
@@ -147,33 +153,17 @@ function PickupPointsList({
               })}
             >
               <ListItemText
+                sx={{ gridArea: "text" }}
                 primary={
                   <Typography variant="body1" fontWeight={600}>
                     {point.denomination}
                   </Typography>
                 }
                 secondary={
-                  <>
-                    <Typography variant="body2" fontSize="14px" component="div">
-                      {point.address}
-                    </Typography>
-                    <MIButton
-                      variant="text"
-                      sx={{
-                        mt: 1,
-                        "&:hover": {
-                          textDecoration: "underline",
-                        },
-                      }}
-                      onClick={(e) => handleShowDetails(e, point)}
-                    >
-                      {t("show-details")}
-                    </MIButton>
-                  </>
+                  <Typography variant="body2" fontSize="14px" component="div">
+                    {point.address}
+                  </Typography>
                 }
-                secondaryTypographyProps={{
-                  component: "div",
-                }}
               />
 
               {(userPosition || searchCoordinates) && (
@@ -181,7 +171,7 @@ function PickupPointsList({
                   display="flex"
                   alignItems="flex-start"
                   gap={0.5}
-                  flexShrink={0}
+                  sx={{ gridArea: "distance" }}
                 >
                   <Place fontSize="small" sx={{ color: "text.secondary" }} />
                   <Typography
@@ -195,6 +185,21 @@ function PickupPointsList({
                   </Typography>
                 </Box>
               )}
+
+              <MIButton
+                variant="text"
+                sx={{
+                  gridArea: "action",
+                  justifySelf: "start",
+                  mt: 1,
+                  "&:hover": {
+                    textDecoration: "underline",
+                  },
+                }}
+                onClick={(e) => handleShowDetails(e, point)}
+              >
+                {t("show-details")}
+              </MIButton>
             </ListItem>
           );
         })}
