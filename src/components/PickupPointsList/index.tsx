@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Place, Refresh } from "@mui/icons-material";
 import { Box, List, ListItem, ListItemText, Typography } from "@mui/material";
+import { visuallyHidden } from "@mui/utils";
 import { MIButton } from "@pagopa/mui-italia";
 import { useTranslation } from "../../hook/useTranslation";
 import { Coordinates, RaddOperator } from "../../model";
@@ -168,6 +169,11 @@ function PickupPointsList({
                       onClick={(e) => handleShowDetails(e, point)}
                     >
                       {t("show-details")}
+                      {/* With this hidden text, each button gets a different
+                          accessible name, although they all show the same text. */}
+                      <Box component="span" sx={visuallyHidden}>
+                        {`: ${point.denomination}`}
+                      </Box>
                     </MIButton>
                   </>
                 }
