@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Place, Refresh } from "@mui/icons-material";
+import { Place } from "@mui/icons-material";
 import { Box, List, ListItem, ListItemText, Typography } from "@mui/material";
 import { MIButton } from "@pagopa/mui-italia";
 import { useTranslation } from "../../hook/useTranslation";
@@ -45,7 +45,11 @@ function PickupPointsList({
     }
   };
 
+  // Index of the first item added by "show more", focused after the render
+  const firstNewItemIndexRef = useRef<number | null>(null);
+
   const handleShowMore = () => {
+    firstNewItemIndexRef.current = numberOfRows;
     setNumberOfRows((prev) => prev + PAGE_SIZE);
   };
 
@@ -107,6 +111,31 @@ function PickupPointsList({
     scrollToItem(selectedPoint);
   }, [selectedPoint, searchCoordinates, isVisible]);
 
+  // After "show more", move the focus to the first new item and scroll the
+  // list to it, so that both sighted and screen reader users notice the new
+  // results.
+  useEffect(() => {
+    const index = firstNewItemIndexRef.current;
+    if (index === null) {
+      return;
+    }
+    firstNewItemIndexRef.current = null;
+
+    const item = listContainerRef.current?.children.item(index);
+    if (!(item instanceof HTMLElement)) {
+      return;
+    }
+
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    item.focus({ preventScroll: true });
+    item.scrollIntoView({
+      behavior: reduceMotion ? "auto" : "smooth",
+      block: "nearest",
+    });
+  }, [numberOfRows]);
+
   if (!points || points.length === 0) {
     return <Skeletons />;
   }
@@ -130,6 +159,8 @@ function PickupPointsList({
             <ListItem
               key={`${point.denomination}-${point.locationId}-${index}`}
               onClick={() => onSelectPoint(point)}
+              // -1: not in the Tab order, but the "show more" effect can call focus() on it
+              tabIndex={-1}
               alignItems="flex-start"
               sx={(theme) => ({
                 border: isSelected ? "2px solid" : "1px solid",
@@ -202,11 +233,7 @@ function PickupPointsList({
 
       {visibleItems.length < sortedItems.length && (
         <Box sx={{ display: "flex", justifyContent: "center", my: 2 }}>
-          <MIButton
-            variant="text"
-            onClick={handleShowMore}
-            startIcon={<Refresh />}
-          >
+          <MIButton variant="text" onClick={handleShowMore}>
             {t("show-more")}
           </MIButton>
         </Box>
