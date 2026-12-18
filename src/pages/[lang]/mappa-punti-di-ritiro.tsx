@@ -56,7 +56,7 @@ const PickupPointsPage: NextPage = () => {
   };
 
   const scrollToTarget = (
-    event: React.MouseEvent<HTMLButtonElement, MouseEvent> | null,
+    event: React.MouseEvent | null,
     target: string,
   ) => {
     if (event) {
@@ -127,8 +127,12 @@ const PickupPointsPage: NextPage = () => {
               {parseTranslation(t("search.description"))}
             </Typography>
 
+            {/* A link, because it goes to a section of the host page. The
+                section is outside the iframe, so the click asks the host
+                page to scroll to it. */}
             <MIButton
               variant="text"
+              href="#come-funzionano-punti-di-ritiro"
               onClick={(e) =>
                 scrollToTarget(e, "come-funzionano-punti-di-ritiro")
               }
