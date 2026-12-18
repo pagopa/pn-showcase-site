@@ -15,6 +15,8 @@ import { useTabBehavior } from "src/hook/useTabBehavior";
 
 type Props = {
   tabs: Array<string>;
+  /** Accessible name of the button group, e.g. "Visualizza" */
+  groupLabel?: string;
   fullWidth?: boolean;
   buttonSize?: "small" | "medium" | "large";
   breakOnMobile?: boolean;
@@ -25,6 +27,7 @@ type Props = {
 
 const Tabs = ({
   tabs,
+  groupLabel,
   fullWidth = false,
   buttonSize = "large",
   breakOnMobile = true,
@@ -45,10 +48,15 @@ const Tabs = ({
   return (
     <Box sx={{ textAlign: "center", width: fullWidth ? "100%" : "auto" }}>
       {(!isMobile || !breakOnMobile) && (
-        <ButtonGroup color="primary" fullWidth={fullWidth}>
+        <ButtonGroup
+          color="primary"
+          fullWidth={fullWidth}
+          aria-label={groupLabel}
+        >
           {tabs.map((tab, index) => (
             <MIButton
               variant="outlined"
+              aria-pressed={currentTab === index}
               sx={{
                 backgroundColor:
                   currentTab === index ? "rgba(0, 115, 230, 0.08)" : undefined,

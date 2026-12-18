@@ -38,6 +38,7 @@
   "show-more": "Plus de résultats",
   "show-details": "Voir les détails",
   "tabs": {
+    "label": "Affichage",
     "list": "Liste",
     "map": "Carte"
   },
