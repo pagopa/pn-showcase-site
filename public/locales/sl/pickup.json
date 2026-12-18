@@ -19,5 +19,10 @@
   "how_it_works": {
     "title": "SEND - Servizio Notifiche Digitali | Kako delujejo mesta prevzema",
     "description": "Ugotovite, kako deluje storitev prevzema kopij pravnih sporočil, ki jih prejmete prek storitve SEND na vašem območju"
+  },
+  "tabs": {
+    "label": "Prikaz",
+    "list": "Seznam",
+    "map": "Zemljevid"
   }
 }

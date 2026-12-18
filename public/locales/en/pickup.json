@@ -20,6 +20,11 @@
     "title": "SEND - Servizio Notifiche digitali | How the collection points function",
     "description": "Learn about how the service functions for collecting a copy of the legal communication that you receive via SEND in the territory"
   },
+  "tabs": {
+    "label": "View",
+    "list": "List",
+    "map": "Map"
+  },
   "days": {
     "monday": "Monday",
     "tuesday": "Tuesday",

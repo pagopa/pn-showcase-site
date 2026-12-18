@@ -151,6 +151,7 @@ const PickupPointsPage: NextPage = () => {
             <Box sx={{ display: { xs: "flex", md: "none" }, my: 3 }}>
               <Tabs
                 tabs={[t("tabs.list"), t("tabs.map")]}
+                groupLabel={t("tabs.label")}
                 onTabChange={handleChangeTab}
                 breakOnMobile={false}
                 buttonSize="small"

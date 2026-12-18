@@ -39,6 +39,7 @@
   "show-more": "Carica altri risultati",
   "show-details": "Mostra dettagli",
   "tabs": {
+    "label": "Visualizza",
     "list": "Elenco",
     "map": "Mappa"
   },
